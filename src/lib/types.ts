@@ -7,7 +7,7 @@ export interface CallData {
   loads_status: string;
   created_at: {
     $date: string;
-  };
+  } | string;
 }
 
 export interface ApiResponse {

@@ -30,15 +30,35 @@ export default function CallDetailsModal({ callData, isOpen, onClose }: CallDeta
 
   if (!isOpen || !callData) return null;
 
-  const formatDate = (dateObj: { $date: string }) => {
-    return new Date(dateObj.$date).toLocaleString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    });
+  const formatDate = (dateObj: { $date: string } | string) => {
+    try {
+      let dateString: string;
+      
+      if (typeof dateObj === 'string') {
+        dateString = dateObj;
+      } else if (dateObj && dateObj.$date) {
+        dateString = dateObj.$date;
+      } else {
+        return 'Invalid Date';
+      }
+      
+      const date = new Date(dateString);
+      
+      if (isNaN(date.getTime())) {
+        return 'Invalid Date';
+      }
+      
+      return date.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    } catch (error) {
+      return 'Invalid Date';
+    }
   };
 
   const getSentimentColor = (sentiment: string) => {
